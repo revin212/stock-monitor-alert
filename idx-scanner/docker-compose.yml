@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:15
+    container_name: idx_scanner_db
+    environment:
+      POSTGRES_DB: idx_scanner
+      POSTGRES_USER: idx
+      POSTGRES_PASSWORD: idx
+    ports:
+      - "5433:5432"
+    volumes:
+      - idx_scanner_pgdata:/var/lib/postgresql/data
+
+volumes:
+  idx_scanner_pgdata:
+

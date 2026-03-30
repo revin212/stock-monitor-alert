@@ -1,0 +1,25 @@
+### Java / Maven
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+
+### IDEs
+.idea/
+*.iml
+.vscode/
+
+### OS
+Thumbs.db
+Desktop.ini
+
+### Env / secrets
+.env
+**/application-local.yml
+**/application-local.yaml
+
+### Logs
+*.log
+

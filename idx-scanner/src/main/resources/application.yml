@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: idx-scanner
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/idx_scanner}
+    username: ${SPRING_DATASOURCE_USERNAME:idx}
+    password: ${SPRING_DATASOURCE_PASSWORD:idx}
+    hikari:
+      maximum-pool-size: 5
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Jakarta
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: never
+    properties:
+      org:
+        quartz:
+          scheduler:
+            instanceName: IdxScannerScheduler
+          jobStore:
+            isClustered: false
+            driverDelegateClass: org.quartz.impl.jdbcjobstore.PostgreSQLDelegate
+          threadPool:
+            threadCount: 2
+
+  cache:
+    type: caffeine
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+idx:
+  scanner:
+    telegram:
+      bot-token: ${IDX_SCANNER_TELEGRAM_BOT_TOKEN:}
+      chat-id: ${IDX_SCANNER_TELEGRAM_CHAT_ID:}
+    ohlc:
+      api-key: ${IDX_SCANNER_OHLC_API_KEY:}
+    sectors:
+      api-key: ${IDX_SCANNER_SECTORS_API_KEY:}
+    scan:
+      interval-minutes: ${IDX_SCANNER_SCAN_INTERVAL_MINUTES:5}
+    alert:
+      cooldown-minutes: ${IDX_SCANNER_ALERT_COOLDOWN_MINUTES:60}
+      score-threshold: ${IDX_SCANNER_ALERT_SCORE_THRESHOLD:70}
+    market:
+      holidays: ${IDX_SCANNER_MARKET_HOLIDAYS:}
+
