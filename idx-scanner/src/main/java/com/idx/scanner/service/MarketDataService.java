@@ -132,6 +132,10 @@ public class MarketDataService {
   @Cacheable(cacheNames = CACHE_FOREIGN, key = "#ticker")
   public Optional<BigDecimal> getForeignNetBuyIdr(String ticker) {
     try {
+      // Sectors.app is optional (paid). If not configured, skip without calling the network.
+      if (props.getSectors().getApiKey() == null || props.getSectors().getApiKey().isBlank()) {
+        return Optional.empty();
+      }
       URI uri = URI.create(SECTORS_BASE_URL + "/api/v1/stocks/" + ticker + "/foreign-flow");
       RequestEntity<Void> req = RequestEntity.get(uri)
           .header(HttpHeaders.ACCEPT, "application/json")
@@ -157,6 +161,10 @@ public class MarketDataService {
   public Optional<BigDecimal> getSectorChangePct(String sector) {
     try {
       if (sector == null || sector.isBlank()) return Optional.empty();
+      // Sectors.app is optional (paid). If not configured, skip without calling the network.
+      if (props.getSectors().getApiKey() == null || props.getSectors().getApiKey().isBlank()) {
+        return Optional.empty();
+      }
       URI uri = URI.create(SECTORS_BASE_URL + "/api/v1/sectors/" + sector + "/performance");
       RequestEntity<Void> req = RequestEntity.get(uri)
           .header(HttpHeaders.ACCEPT, "application/json")
